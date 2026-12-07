@@ -110,3 +110,7 @@ rt{font-size:.55em;color:var(--sub);font-weight:400}
 }
 /* 다음 문제 버튼은 화면 아래에 항상 보이게 */
 .next{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:4;box-shadow:0 4px 16px rgba(20,40,80,.18)}
+/* iOS Safari: 100vh가 주소창을 뺀 실제 화면보다 커서 빈 공간만큼 스크롤되던 문제 수정 */
+body{min-height:0}
+/* 오답 설명에 이미 문장 뜻이 있으면 아래 해설의 번역 줄은 숨겨서 중복 없애기 */
+.explain:has(.why .hasT)>div[style*="margin-top:8px"]{display:none}

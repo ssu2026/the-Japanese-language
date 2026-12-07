@@ -73,3 +73,24 @@ rt{font-size:.55em;color:var(--sub);font-weight:400}
 .hasruby{line-height:2.3}
 .explain ruby rt{font-size:.6em}
 .explain .gp,.explain>div{line-height:2}
+/* 모바일: 문제 화면을 한 화면에 들어오게 촘촘하게 */
+@media (max-width:520px){
+.tabbar{padding:8px 12px 6px}
+.tabs{gap:6px}
+.tabs button{padding:9px 4px !important}
+.subtabs{margin-top:6px}
+.subtabs button{padding:6px 12px}
+.wrap{padding:4px 12px 24px}
+.top{margin-bottom:6px}
+.bar{margin-bottom:12px}
+.card{padding:18px 16px;margin-bottom:10px}
+.q-label{margin-bottom:6px}
+.kanji{font-size:46px}
+.meaning{margin-top:6px;font-size:14px}
+.why{margin-top:8px;padding:6px 10px}
+.opts{gap:8px}
+.opt{padding:11px 14px}
+.next{margin-top:10px;padding:14px}
+}
+/* 다음 문제 버튼은 화면 아래에 항상 보이게 */
+.next{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:4;box-shadow:0 4px 16px rgba(20,40,80,.18)}

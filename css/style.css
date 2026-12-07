@@ -91,6 +91,22 @@ rt{font-size:.55em;color:var(--sub);font-weight:400}
 .opts{gap:8px}
 .opt{padding:11px 14px}
 .next{margin-top:10px;padding:14px}
+/* 문장형 문제(표기·문맥규정·문법 등) */
+.sent{font-size:19px}
+.hasruby{line-height:2}
+/* 정답 후 해설: 단어·뜻을 한 줄로, 줄 간격 좁게 */
+.explain{margin-top:10px;padding-top:10px;font-size:13.5px;line-height:1.5}
+.explain .gp,.explain>div{line-height:1.5}
+.explain .gp{display:inline;font-size:15px;margin-right:6px}
+.explain .gp+div{display:inline}
+.explain .gp+div::before{content:"· ";color:var(--line)}
+.explain>div:has(ruby){line-height:1.9}
+.explain>div[style*="margin-top:8px"]{margin-top:4px !important}
+.opt.kj{font-size:22px}
+/* 짧은 보기는 2×2 배치 (용법처럼 문장 보기는 그대로 1줄씩) */
+.opts:not(:has(.yo)){grid-template-columns:1fr 1fr}
+.opts:not(:has(.yo)) .opt{min-height:56px;padding:10px 12px;gap:10px;line-height:1.3}
+.opts:not(:has(.yo)) .opt b{width:auto;flex:none}
 }
 /* 다음 문제 버튼은 화면 아래에 항상 보이게 */
 .next{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:4;box-shadow:0 4px 16px rgba(20,40,80,.18)}

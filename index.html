@@ -5,23 +5,118 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JLPT 단어·문법 테스트</title>
 <link rel="stylesheet" href="/css/style.css">
-
 <script src="/js/script.js" defer></script>
 </head>
+
 <body>
-<div class="tabbar" id="mainBar"><div class="lvline"><button id="lvBack">← 급수 선택</button><span class="lvtag">N2</span></div><div class="tabs"><button id="tabMWord">단어</button><button id="tabYosou">예상어휘</button><button id="tabGram">문법</button></div><div class="subtabs" id="subWord"><button id="tabAll">전체</button><button id="tabWord">한자읽기</button><button id="tabHyoki">표기</button><button id="tabKeisei">단어형성</button><button id="tabBunmyaku">문맥규정</button><button id="tabYuigi">유의표현</button><button id="tabYoho">용법</button></div></div>
+
+<div class="tabbar" id="mainBar">
+    <div class="lvline">
+        <button id="lvBack">
+            ← 급수 선택
+        </button>
+        <span class="lvtag">
+            N2
+        </span>
+    </div>
+    <div class="tabs">
+        <button id="tabMWord">
+            단어
+        </button>
+        <button id="tabYosou">
+            예상어휘
+        </button>
+        <button id="tabGram">
+            문법
+        </button>
+    </div>
+
+    <div class="subtabs" id="subWord">
+        <button id="tabAll">
+            전체
+        </button>
+        <button id="tabWord">
+            한자읽기
+        </button>
+        <button id="tabHyoki">
+            표기
+        </button>
+        <button id="tabKeisei">
+            단어형성
+        </button>
+        <button id="tabBunmyaku">
+            문맥규정
+        </button>
+        <button id="tabYuigi">
+            유의표현
+        </button>
+        <button id="tabYoho">
+            용법
+        </button>
+    </div>
+</div>
+
 <div class="wrap" id="levelPick" hidden>
- <div class="card" style="padding:30px 20px 24px"><div class="q-label">JLPT 단어·문법 테스트</div><div class="kanji" style="font-size:38px">級を選ぶ</div><div class="meaning">공부할 급수를 골라 주세요</div></div>
+ <div class="card" style="padding:30px 20px 24px">
+    <div class="q-label">
+        JLPT 단어·문법 테스트
+    </div>
+    <div class="kanji" style="font-size:38px">
+        級を選ぶ
+    </div>
+    <div class="meaning">
+        공부할 급수를 골라 주세요
+    </div>
+</div>
+
  <div class="lvcards">
-  <button class="lvcard" data-lv="N2"><div class="lvbig">N2</div><div class="lvtxt"><b>N2 단어·문법</b><span>기출 단어 · 예상어휘 · 문법</span></div><span class="lvgo">›</span></button>
-  <button class="lvcard" data-lv="N1"><div class="lvbig">N1</div><div class="lvtxt"><b>N1 단어·문법</b><span id="n1sum">준비 중이에요</span></div><span class="lvgo">›</span></button>
+  <button class="lvcard" data-lv="N2">
+    <div class="lvbig">
+        N2
+    </div>
+    <div class="lvtxt">
+        <b>N2 단어·문법</b>
+        <span>기출 단어 · 예상어휘 · 문법</span>
+    </div>
+    <span class="lvgo">›</span>
+</button>
+
+  <button class="lvcard" data-lv="N1">
+    <div class="lvbig">N1</div>
+    <div class="lvtxt">
+        <b>N1 단어·문법</b>
+        <span id="n1sum">준비 중이에요</span>
+    </div>
+    <span class="lvgo">›</span>
+</button>
  </div>
  <div class="hint" id="lvLast"></div>
 </div>
+
 <div class="wrap" id="levelN1" hidden>
- <div class="tabbar" style="position:static;padding:0 0 8px"><div class="lvline"><button id="lvBack1">← 급수 선택</button><span class="lvtag">N1</span></div></div>
- <div class="card" style="padding:30px 20px"><div class="q-label" id="n1lbl">N1 단어·문법</div><div class="kanji" style="font-size:34px">準備中</div><div class="meaning" style="line-height:1.7">아직 등록된 문제가 없어요.<br>N2와 같은 방식으로 단어·문법 문제를<br>차례로 추가할 예정이에요.</div></div>
+ <div class="tabbar" style="position:static;padding:0 0 8px">
+    <div class="lvline">
+        <button id="lvBack1">
+        ← 급수 선택
+    </button>
+    <span class="lvtag">
+        N1
+    </span>
 </div>
+</div>
+ <div class="card" style="padding:30px 20px">
+    <div class="q-label" id="n1lbl">
+        N1 단어·문법
+    </div>
+    <div class="kanji" style="font-size:34px">
+        準備中
+    </div>
+    <div class="meaning" style="line-height:1.7">
+        아직 등록된 문제가 없어요.<br>N2와 같은 방식으로 단어·문법 문제를<br>차례로 추가할 예정이에요.
+    </div>
+</div>
+</div>
+
 <div class="wrap" id="partAll" hidden></div>
 <div class="wrap" id="partWord"></div>
 <div class="wrap" id="partHyoki" hidden></div>
@@ -36,6 +131,5 @@
 <div class="wrap" id="partKeigo" hidden></div>
 <div class="wrap" id="partShieki" hidden></div>
 <div class="wrap" id="partShiji" hidden></div>
-
 </body>
 </html>

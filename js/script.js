@@ -2353,11 +2353,7 @@ function home(){
 }
 function viewNote(){const list=noteWords().sort((a,b)=>note[b.k]-note[a.k]);
   N2NV(app,{name:'한자읽기',rows:list.map(w=>N2NR(N2RB(w.k,w.r),`${N2E(w.r)} · ${N2E(w.m)}`,note[w.k],1)),home,test:()=>start(noteWords(),'note'),clear:()=>{note={};saveNote();viewNote()}})}
-document.addEventListener('keydown',e=>{if(app.hidden)return;
-  const n=$('next');
-  if(e.key>='1'&&e.key<='4'){const b=app.querySelectorAll('.opt')[e.key-1];if(b&&!b.disabled)b.click()}
-  else if(e.key==='Enter'&&n&&n.style.display==='block')next();
-});
+
 home();
 
 try{const E=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));window.N2REG=window.N2REG||{};
@@ -3073,11 +3069,7 @@ function home(){
 }
 function viewNote(){const list=noteQs().sort((a,b)=>note[b.id]-note[a.id]||a.g-b.g);
   N2NV(app,{name:'문법',rows:list.map(q=>N2NR((window.N2FURI&&N2FURI[q.s+'|'+q.a])||sentHTML(q,q.a,true),`<b>${gnum(q.g)}</b> ${esc(G[q.g][0])} · ${esc(G[q.g][1])}`,note[q.id])),home,test:()=>start(noteQs(),'note'),clear:()=>{note={};saveNote();viewNote()}})}
-document.addEventListener('keydown',e=>{if(app.hidden)return;
-  const n=$('next');
-  if(e.key>='1'&&e.key<='4'){const b=app.querySelectorAll('.opt')[e.key-1];if(b&&!b.disabled)b.click()}
-  else if(e.key==='Enter'&&n&&n.style.display==='block')next();
-});
+
 home();
 
 })(document.getElementById('partGram'));
@@ -3519,11 +3511,7 @@ function home(){
 }
 function viewNote(){const list=noteQs().sort((a,b)=>note[b.id]-note[a.id]);
   N2NV(app,{name:'표기',rows:list.map(q=>N2NR(N2RB(q.k,q.r),`${esc(q.r)} · ${esc(q.m)}`,note[q.id],1)),home,test:()=>start(noteQs(),'note'),clear:()=>{note={};saveNote();viewNote()}})}
-document.addEventListener('keydown',e=>{if(app.hidden)return;
-  const n=$('next');
-  if(e.key>='1'&&e.key<='4'){const b=app.querySelectorAll('.opt')[e.key-1];if(b&&!b.disabled)b.click()}
-  else if(e.key==='Enter'&&n&&n.style.display==='block')next();
-});
+
 home();
 try{const E=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));window.N2REG=window.N2REG||{};
 N2REG.hyoki={name:'표기',items:QS.map(q=>{const[a0,rest]=q.s.split('{');const b0=rest.split('}')[1];return{uid:'hyoki:'+q.id,label:'밑줄 친 말을 한자로 쓸 때 가장 알맞은 것을 고르세요',prompt:`<div class="sent">${E(a0)}<span class="ul">${E(q.r)}</span>${E(b0)}</div>`,filled:`<div class="sent">${E(a0)}<span class="ul fill">${E(q.a)}</span>${E(b0)}</div>`,opts:[q.a,...q.d],kj:1,exp:`<div class="gp">${E(q.k)} <span style="font-weight:400;color:var(--sub);font-size:14px">${E(q.r)}</span></div><div>${E(q.m)}</div><div style="margin-top:8px;color:var(--ink)">${E(q.t)}</div>`,list:`${E(q.k)}|${E(q.r)} · ${E(q.m)}`}})};}catch(e){console.error(e)}
@@ -3798,11 +3786,7 @@ function home(){
 }
 function viewNote(){const list=noteQs().sort((a,b)=>note[b.id]-note[a.id]);
   N2NV(app,{name:'유의표현',rows:list.map(q=>N2NR(`${(window.N2AL&&N2AL[q.r])||esc(q.r)} ≒ ${(window.N2AR&&N2AR[q.a])||esc(q.a)}`,esc(q.m),note[q.id],1)),home,test:()=>start(noteQs(),'note'),clear:()=>{note={};saveNote();viewNote()}})}
-document.addEventListener('keydown',e=>{if(app.hidden)return;
-  const n=$('next');
-  if(e.key>='1'&&e.key<='4'){const b=app.querySelectorAll('.opt')[e.key-1];if(b&&!b.disabled)b.click()}
-  else if(e.key==='Enter'&&n&&n.style.display==='block')next();
-});
+
 home();
 try{const E=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));window.N2REG=window.N2REG||{};
 N2REG.yuigi={name:'유의표현',items:QS.map(q=>{const[a0,rest]=q.s.split('{');const b0=rest.split('}')[1];return{uid:'yuigi:'+q.id,label:'밑줄 친 말과 의미가 가장 가까운 것을 고르세요',prompt:`<div class="sent">${E(a0)}<span class="ul">${E(q.r)}</span>${E(b0)}</div>`,opts:[q.a,...q.d],exp:`<div class="gp">${E(q.r)} ≒ ${E(q.a)}</div><div>${E(q.k)} : ${E(q.m)}</div><div>${E(q.a)} : ${E(q.sm)}</div><div style="margin-top:8px;color:var(--ink)">${E(q.t)}</div>`,list:`${E(q.r)}|≒ ${E(q.a)} · ${E(q.m)}`}})};}catch(e){console.error(e)}
@@ -4012,11 +3996,7 @@ function home(){
 }
 function viewNote(){const list=noteQs().sort((a,b)=>note[b.id]-note[a.id]);
   N2NV(app,{name:'단어형성',rows:list.map(q=>N2NR(N2RB(q.k,q.r),`${esc(q.r)} · ${esc(q.m)}`,note[q.id],1)),home,test:()=>start(noteQs(),'note'),clear:()=>{note={};saveNote();viewNote()}})}
-document.addEventListener('keydown',e=>{if(app.hidden)return;
-  const n=$('next');
-  if(e.key>='1'&&e.key<='4'){const b=app.querySelectorAll('.opt')[e.key-1];if(b&&!b.disabled)b.click()}
-  else if(e.key==='Enter'&&n&&n.style.display==='block')next();
-});
+
 home();
 try{const E=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));window.N2REG=window.N2REG||{};
 N2REG.keisei={name:'단어형성',items:QS.map(q=>{const[a0,b0]=q.s.split('＿＿');return{uid:'keisei:'+q.id,label:'（　）에 들어갈 가장 알맞은 것을 고르세요',prompt:`<div class="sent">${E(a0)}（　　　）${E(b0)}</div>`,filled:`<div class="sent">${E(a0)}（<span class="fillp">${E(q.a)}</span>）${E(b0)}</div>`,opts:[q.a,...q.d],exp:`<div class="gp">${E(q.k)} <span style="font-weight:400;color:var(--sub);font-size:14px">${E(q.r)}</span></div><div>${E(q.m)}</div><div style="margin-top:8px;color:var(--ink)">${E(q.t)}</div>`,list:`${E(q.k)}|${E(q.r)} · ${E(q.m)}`}})};}catch(e){console.error(e)}
@@ -4415,11 +4395,7 @@ function home(){
 }
 function viewNote(){const list=noteQs().sort((a,b)=>note[b.id]-note[a.id]);
   N2NV(app,{name:'문맥규정',rows:list.map(q=>N2NR(N2RB(q.k,q.r),`${q.r!==q.k?esc(q.r)+' · ':''}${esc(q.m)}`,note[q.id],1)),home,test:()=>start(noteQs(),'note'),clear:()=>{note={};saveNote();viewNote()}})}
-document.addEventListener('keydown',e=>{if(app.hidden)return;
-  const n=$('next');
-  if(e.key>='1'&&e.key<='4'){const b=app.querySelectorAll('.opt')[e.key-1];if(b&&!b.disabled)b.click()}
-  else if(e.key==='Enter'&&n&&n.style.display==='block')next();
-});
+
 home();
 try{const E=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));window.N2REG=window.N2REG||{};
 N2REG.bunmyaku={name:'문맥규정',items:QS.map(q=>{const[a0,b0]=q.s.split('＿＿');return{uid:'bunmyaku:'+q.id,label:'（　）에 들어갈 가장 알맞은 것을 고르세요',prompt:`<div class="sent">${E(a0)}（　　　）${E(b0)}</div>`,filled:`<div class="sent">${E(a0)}（<span class="fillp">${E(q.a)}</span>）${E(b0)}</div>`,opts:[q.a,...q.d],exp:`<div class="gp">${E(q.k)} <span style="font-weight:400;color:var(--sub);font-size:14px">${q.r!==q.k?E(q.r):''}</span></div><div>${E(q.m)}</div><div style="margin-top:8px;color:var(--ink)">${E(q.t)}</div>`,list:`${E(q.k)}|${q.r!==q.k?E(q.r)+' · ':''}${E(q.m)}`}})};}catch(e){console.error(e)}
@@ -4696,11 +4672,7 @@ function home(){
 }
 function viewNote(){const list=noteQs().sort((a,b)=>note[b.id]-note[a.id]);
   N2NV(app,{name:'용법',rows:list.map(q=>N2NR(ul(q.ss[0].s),`<b>${esc(q.k)}</b> ${q.rd!==q.k?esc(q.rd)+' · ':''}${esc(q.m)}`,note[q.id])),home,test:()=>start(noteQs(),'note'),clear:()=>{note={};saveNote();viewNote()}})}
-document.addEventListener('keydown',e=>{if(app.hidden)return;
-  const n=$('next');
-  if(e.key>='1'&&e.key<='4'){const b=app.querySelectorAll('.opt')[e.key-1];if(b&&!b.disabled)b.click()}
-  else if(e.key==='Enter'&&n&&n.style.display==='block')next();
-});
+
 home();
 try{const E=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));window.N2REG=window.N2REG||{};
 const U=s=>E(s).replace(/\{(.+?)\}/,'<span class="ul">$1</span>');N2REG.yoho={name:'용법',items:QS.map(q=>({uid:'yoho:'+q.id,label:'다음 말의 사용법으로 가장 알맞은 것을 고르세요',prompt:`<div class="kanji" style="font-size:40px">${E(q.k)}</div>`,opts:q.ss.map(x=>x.s),yo:1,optHTML:q.ss.map(x=>`<span class="ys">${U(x.s)}</span>`),extra:q.ss.map((x,o)=>E(x.t)+(o===0?' <span class="okm">✓ 올바른 사용</span>':` <span class="fx">→ 맞는 말: ${E(x.fx)}</span>`)),exp:`<div class="gp">${E(q.k)} <span style="font-weight:400;color:var(--sub);font-size:14px">${q.rd!==q.k?E(q.rd):''}</span></div><div>${E(q.m)}</div>`,list:`${E(q.k)}|${q.rd!==q.k?E(q.rd)+' · ':''}${E(q.m)}`}))};}catch(e){console.error(e)}
@@ -4799,11 +4771,7 @@ function home(){
 }
 function viewNote(){const list=noteQs().sort((a,b)=>note[b.uid]-note[a.uid]||ORDER.indexOf(a.part)-ORDER.indexOf(b.part));
   N2NV(app,{name:'전체',rows:list.map(q=>{const[a,b]=q.list.split('|');return N2NR(`<span class="ptag">${R[q.part].name}</span> ${a}`,b,note[q.uid],1)}),home,test:()=>start(noteQs(),'note'),clear:()=>{note={};saveNote();viewNote()}})}
-document.addEventListener('keydown',e=>{if(app.hidden)return;
-  const n=$('next');
-  if(e.key>='1'&&e.key<='4'){const b=app.querySelectorAll('.opt')[e.key-1];if(b&&!b.disabled)b.click()}
-  else if(e.key==='Enter'&&n&&n.style.display==='block')next();
-});
+
 home();
 })(document.getElementById('partAll'));
 (function(ROOT){
@@ -6804,9 +6772,7 @@ function home(){const s=loadSave(),n=Object.keys(note).length;
   if(n){$('nt').onclick=()=>start(noteItems(),'note','오답노트 시험');$('view').onclick=viewNote}}
 function viewNote(){const list=noteItems().sort((a,b)=>note[b.id]-note[a.id]);
   N2NV(app,{name:'예상어휘',rows:list.map(w=>N2NR(N2RB(w.w,w.rd),`${N2PT(CN[w.cat].name)}${w.rd&&w.rd!==w.w?N2E(w.rd)+' · ':''}${N2E(w.m)}${w.syn?' ≒ '+N2E(w.r):''}`,note[w.id],1)),home,test:()=>start(noteItems(),'note','오답노트 시험'),clear:()=>{note={};saveNote();viewNote()}})}
-document.addEventListener('keydown',e=>{if(app.hidden)return;const n=$('next');
-  if(e.key>='1'&&e.key<='4'){const b=app.querySelectorAll('.opt')[e.key-1];if(b&&!b.disabled)b.click()}
-  else if(e.key==='Enter'&&n&&n.style.display==='block')next();});
+
 try{window.N2YS=ITEMS.map(w=>({id:'ys:'+w.id,k:w.w,rd:w.rd,m:w.syn?w.m+' ≒ '+w.r:w.m,c:CN[w.cat].name}))}catch(e){}
 home();
 })(document.getElementById('partYosou'));
@@ -7256,7 +7222,7 @@ function show(){const q=deck[idx];
   <div class="sent" id="sent">${sentHTML(q)}</div><div class="explain" id="exp"></div></div>
   <div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-v="${esc(o)}"><b>${i+1}</b>${esc(o)}</button>`).join('')}</div>
   <button class="next" id="next">${idx+1<deck.length?'다음 문제':'결과 보기'}</button>
-  <div class="hint">진행 상황은 자동 저장돼요</div>`;
+  <div class="hint">키보드 1~4 선택 · Enter 다음 · 진행 상황은 자동 저장돼요</div>`;
   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(b));
   $('next').onclick=next;$('home').onclick=e=>{e.preventDefault();home()};top()}
 function answer(btn){const q=deck[idx];if(q.done)return;q.done=true;const right=btn.dataset.v===q.a;
@@ -7641,7 +7607,7 @@ function show(){const d=Q.deck[Q.idx],q=QM[d.id],B=BANK[Q.b],n=note(Q.b);
  <div class="card" style="padding:26px 20px"><div class="q-label" style="text-align:left">${B.ask}${n[d.id]?' <span class="tag">오답노트</span>':''}</div>
  <div class="sent" id="n1sent">${qBefore(q)}</div><div class="explain" id="n1exp"></div></div>
  <div class="opts">${d.opts.map((o,i)=>`<button class="opt" data-v="${E(o)}"><b>${i+1}</b>${E(o)}</button>`).join('')}</div>
- <button class="next" id="n1next">${Q.idx+1<Q.deck.length?'다음 문제':'결과 보기'}</button><div class="hint">진행 상황은 자동 저장돼요</div>`);
+ <button class="next" id="n1next">${Q.idx+1<Q.deck.length?'다음 문제':'결과 보기'}</button><div class="hint">키보드 1~4 선택 · Enter 다음 · 진행 상황은 자동 저장돼요</div>`);
  root.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(b));
  root.querySelector('#n1next').onclick=next;if(d.done)reveal();top()}
 function answer(btn){const d=Q.deck[Q.idx];if(d.done)return;const q=QM[d.id],a=qAns(q),ok=btn.dataset.v===a;d.done=true;d.pick=btn.dataset.v;
@@ -7806,4 +7772,33 @@ scan(document.body);document.addEventListener('DOMContentLoaded',()=>scan(docume
   try{new MutationObserver(()=>{if(!lvq)lvq=requestAnimationFrame(lvUpd)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']})}catch(e){}
   lvUpd();
   showPick();
+})();
+
+/* 키보드 조작: 모든 급수·모든 파트 공통 — 1~4로 보기 선택, Enter로 다음 문제 */
+(() => {
+  const isShown = el => !!el && el.getClientRects().length > 0 && getComputedStyle(el).display !== 'none';
+  const activeQuiz = () => [...document.querySelectorAll('.wrap')].find(w => !w.hidden && isShown(w) && w.querySelector('.opt'));
+  window.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+    const t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    const isNum = /^[1-4]$/.test(e.key);
+    if (!isNum && e.key !== 'Enter') return;
+    const quiz = activeQuiz();
+    if (!quiz) return;
+    if (isNum) {
+      const opt = quiz.querySelectorAll('.opt')[Number(e.key) - 1];
+      if (!opt || opt.disabled) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      opt.click();
+    } else {
+      if (e.repeat) return;
+      const next = [...quiz.querySelectorAll('.next')].find(isShown);
+      if (!next) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      next.click();
+    }
+  }, true);
 })();
